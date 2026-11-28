@@ -20,7 +20,7 @@ Marque `[x]` quando ficar pronto. A ordem é a sugerida (mais importante primeir
 0. [ ] **Som gravado de lápis anotando** ao marcar — o som feito pelo app não ficou bom; falta um arquivo de som de verdade.
 1. [x] **Confirmação ao cortar** — "Cortar General? Vale zero". Evita o erro bobo sem mudar a regra de não poder desfazer.
 2. [ ] **Testes automáticos guardados no projeto** — os testes de tela e de partida rodando sozinhos a cada mudança, para nada quebrar sem ninguém perceber.
-3. [ ] **Fotos novas da loja + Play Store** (fotos e textos refeitos na 1.0.55; falta publicar) — tirar capturas da tela nova e seguir o `PUBLICAR.md` (passos 3 a 7). Recomendação: grátis e sem anúncios no começo.
+3. [ ] **Fotos novas da loja + Play Store** (fotos e textos refeitos na 1.0.55; teste fechado enviado para revisão em 28/11/2026 com a 1.0.57; falta juntar 12 testadores por 14 dias e pedir produção) — tirar capturas da tela nova e seguir o `PUBLICAR.md` (passos 3 a 7). Recomendação: grátis e sem anúncios no começo.
 4. [ ] **Dados mais caprichados** — dados com sombra, rolando mais solto (o copo de couro já foi feito).
 5. [ ] **Mini tutorial na primeira vez** — 3 ou 4 telas: guardar dados, pedir baixo, "de boca" vale mais.
 6. [ ] **Regras com desenhos** — exemplos com dados desenhados (ex.: Full = 3 iguais + 2 iguais) em vez de só texto.
