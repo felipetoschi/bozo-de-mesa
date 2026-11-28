@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Alfa;src:url("../../app/www/fonts/alfa-slab-one.woff2")}
+@font-face{font-family:Nunito;src:url("../../app/www/fonts/nunito.woff2");font-weight:200 1000}
+@font-face{font-family:Caveat;src:url("../../app/www/fonts/caveat.woff2");font-weight:400 700}
+*{box-sizing:border-box}html,body{margin:0}
+#c{position:relative;width:1080px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#2a7a50 0%,#1f5a3a 60%,#163f29 100%);color:#f6efdc;font-family:Nunito,sans-serif;border:22px solid #7a4a22;box-shadow:inset 0 0 0 6px #4e2c12}
+.top{display:flex;align-items:center;gap:26px}
+.ico{width:150px;height:150px;border-radius:34px;box-shadow:0 8px 18px #0007}
+h1{font:400 92px/1 Alfa,serif;color:#f0bb3b;margin:0;text-shadow:0 6px 0 #0005}
+.sub{font:600 46px/1.1 Caveat,cursive;color:#f6efdc;margin-top:6px}
+.chamada{font:400 74px/1.05 Alfa,serif;color:#fff;text-shadow:0 5px 0 #0005;margin:0}
+.chamada b{color:#f0bb3b;font-weight:400}
+ul{list-style:none;padding:0;margin:0;font-weight:800;font-size:37px;line-height:1.25}
+li{display:flex;gap:16px;align-items:flex-start;margin:12px 0}li span{flex:none}
+.cta{background:#f0bb3b;color:#2a1a0c;border-radius:30px;font:400 44px/1.15 Alfa,serif;text-align:center;padding:30px 34px;box-shadow:0 10px 0 #a77a14,0 14px 24px #0006}
+.cta small{display:block;font:800 30px/1.3 Nunito,sans-serif;margin-top:8px}
+.shot{border-radius:22px;box-shadow:0 14px 30px #0009;border:6px solid #f6efdc}
+/* post 1:1 */
+.post{height:1080px;padding:56px 60px}
+.post .shot{position:absolute;right:50px;top:285px;width:410px;transform:rotate(-5deg)}
+.post .txt{width:100%}.post ul{margin-top:150px;font-size:36px}
+.post .chamada{margin:44px 0 0;font-size:80px}
+.post .cta{position:absolute;left:60px;right:60px;bottom:54px}
+/* story 9:16 */
+.story{height:1920px;padding:110px 70px;display:flex;flex-direction:column;justify-content:space-evenly}
+.story .top{justify-content:center}
+.story .chamada{text-align:center;font-size:96px}
+.story .shot{width:100%;transform:rotate(-2deg)}
+.story ul{font-size:44px;padding:0 10px}
+</style></head><body><div id="c"></div><script>
+const t=new URLSearchParams(location.search).get('t');
+const R='../../';
+const cab=`<div class="top"><img class="ico" src="${R}loja/icone-512.png"><div><h1>Bozó de Mesa</h1><div class="sub">o jogo de dados do bar, no celular e no tablet</div></div></div>`;
+const lista=`<ul><li><span>🎲</span>Jogo grátis, sem anúncios</li><li><span>📱</span>Precisa de celular ou tablet Android</li><li><span>⏳</span>Instalar e jogar de vez em quando por 14 dias</li></ul>`;
+const cta=`<div class="cta">Me manda seu e-mail do Gmail 👇<small>no privado ou nos comentários</small></div>`;
+const c=document.getElementById('c');
+if(t==='story'){c.className='story';c.innerHTML=cab+'<p class="chamada">Procuro <b>testadores!</b></p><img class="shot" src="'+R+'loja/capturas/tablet-10-1.png">'+lista+cta;}
+else{c.className='post';c.innerHTML=cab+'<div class="txt"><p class="chamada">Procuro<br><b>testadores!</b></p>'+lista+'</div><img class="shot" src="'+R+'loja/capturas/tablet-10-1.png">'+cta;}
+</script></body></html>
