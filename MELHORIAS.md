@@ -4,6 +4,7 @@ Lista combinada para deixar o jogo com cara de app profissional (análise de 28/
 Marque `[x]` quando ficar pronto. A ordem é a sugerida (mais importante primeiro).
 
 ## Já feito
+- [x] Ícone novo: copo de couro tombado com dados (antes eram só dois dados) — versão 1.0.56
 - [x] Verificação para a Play Store: AAB sem o aviso do GitHub, fotos e textos da loja novos, tablet pequeno deitado com cartela legível — versão 1.0.55
 - [x] Botão "✕ Cancelar" ao cortar e marcador com uma pessoa só marcando (cartelas viradas para cada jogador no tablet) — versão 1.0.53
 - [x] Confirmação ao cortar, letras maiores no tablet e níveis do computador (fácil, médio, difícil) com bot rápido — versão 1.0.51

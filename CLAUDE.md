@@ -16,7 +16,7 @@ O dono do projeto fala português; responda em português, de forma simples (ele
 | Projeto Android (Capacitor 8, API 36) | `app/android/` — a cópia do jogo dentro dele é gerada, não editar |
 | Plugin nativo de compartilhar (imagem/texto direto no WhatsApp) | `app/android/app/src/main/java/com/felipetoschi/bozodemesa/CompartilharPlugin.java` |
 | Botão voltar, tela sempre acesa | `.../MainActivity.java` (chama `window.bozoVoltar()` do jogo) |
-| Ícone e abertura (fontes das imagens) | `app/assets/` → `npm run icons` dentro de `app/` |
+| Ícone e abertura (fontes das imagens) | `app/assets/` → `npm run icons` dentro de `app/`. **Ícone = copo de couro tombado com 3 dados (seis)** (pedido do dono, o de dois dados era "vago"); desenho e comandos em `app/assets/desenho-icone/` (gera também `loja/icone-512.png` e os ícones do `site/`) |
 | Compilação do app | `.github/workflows/android.yml`: APK de teste sempre; com os segredos `KEYSTORE_BASE64` e `KEYSTORE_PASSWORD`, também APK e AAB assinados; **todo push no main (mudança em `app/`) cria sozinho uma versão em Releases** (link de download para os amigos); rodando à mão com "publicar" também |
 | Site (GitHub Pages) | `.github/workflows/site.yml` + `site/montar-site.py`: publica o jogo, o arquivo único `bozo-de-mesa.html` (fontes embutidas) e `privacidade.html` |
 | Material da Play Store, textos, política de privacidade | `loja/` |

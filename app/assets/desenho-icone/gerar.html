@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:"Alfa Slab One";src:url("../../www/fonts/alfa-slab-one.woff2")}
+
+html,body{margin:0;background:transparent}
+#c{position:relative;overflow:hidden}
+.bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#2a7a50 0%,#1f5a3a 62%,#174a2f 100%)}
+.art{position:absolute}
+.cup{position:absolute;filter:drop-shadow(0 .9cqw .5cqw #0007)}
+.die{position:absolute;filter:drop-shadow(0 .35cqw .25cqw #000a) drop-shadow(0 .9cqw 1.2cqw #0005)}
+h1{position:absolute;left:0;right:0;margin:0;text-align:center;font:400 6.6cqw/1 'Alfa Slab One',serif;color:#f0bb3b;text-shadow:0 .4cqw 0 #0006}
+</style></head><body><div id="c"></div>
+<script>
+const q=new URLSearchParams(location.search);
+const W=+q.get('w')||1024,H=+q.get('h')||W,bg=q.get('bg')!=='0',sc=+q.get('s')||1,cy=+(q.get('cy')||50),title=q.get('t')==='1';
+const c=document.getElementById('c');c.style.cssText=`width:${W}px;height:${H}px;container-type:size`;
+if(bg)c.innerHTML='<div class="bg"></div>';
+const pips={1:[[50,50]],2:[[28,28],[72,72]],3:[[28,28],[50,50],[72,72]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[28,28],[72,28],[50,50],[28,72],[72,72]],6:[[28,26],[72,26],[28,50],[72,50],[28,74],[72,74]]};
+const die=v=>`<svg viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="20" fill="#faf5e6" stroke="#d8c9a3" stroke-width="4"/>${pips[v].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9.5" fill="#241710"/>`).join('')}</svg>`;
+// box de 100 unidades
+const B=Math.min(W,H)*sc, ox=(W-B)/2+B*.01, oy=H*cy/100-B/2-B*.021, u=B/100;
+const a=document.createElement('div');a.className='art';a.style.cssText=`left:${ox}px;top:${oy}px;width:${B}px;height:${B}px`;
+const cup=`<svg viewBox="-20 -50 110 100" style="position:absolute;left:${3*u}px;top:${4*u}px;width:${62*u}px;height:${56*u}px;transform:rotate(${q.get('cr')||28}deg);overflow:visible;filter:drop-shadow(0 ${.5*u}px ${.4*u}px #000a) drop-shadow(0 ${1.2*u}px ${1.6*u}px #0005)">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1408"/><stop offset=".22" stop-color="#7a4520"/><stop offset=".42" stop-color="#a5683a"/><stop offset=".7" stop-color="#5a2e12"/><stop offset="1" stop-color="#1e0e06"/></linearGradient>
+<linearGradient id="in" x1="0" x2="1"><stop offset="0" stop-color="#0e0603"/><stop offset="1" stop-color="#3a1d0b"/></linearGradient>
+<filter id="gr" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .08 0 0 0 0 .04 0 0 0 0 .02 1.6 0 0 0 -.65"/></filter>
+<clipPath id="cb"><path d="M0,-30 L62,-40 L62,40 L0,30 A9 30 0 0 1 0,-30Z"/></clipPath></defs>
+<g clip-path="url(#cb)"><rect x="-20" y="-50" width="100" height="100" fill="url(#lg)"/><rect x="-20" y="-50" width="100" height="100" filter="url(#gr)"/>
+<path d="M50,-45 L50,45 M8,-40 L8,40" stroke="#120703" stroke-width="1.4" opacity=".6"/>
+<path d="M46,-42 L46,42 M12,-40 L12,40" stroke="#ecd9b0" stroke-width="1.6" stroke-dasharray="3.5 2.6" stroke-linecap="round"/></g>
+<ellipse cx="62" cy="0" rx="13" ry="40" fill="#3b1d0b" stroke="#1a0b04" stroke-width="1"/>
+<ellipse cx="62" cy="0" rx="13" ry="40" fill="none" stroke="#b07440" stroke-width="2" opacity=".7"/>
+<ellipse cx="63.5" cy="1" rx="9.5" ry="34.5" fill="url(#in)"/></svg>`;
+let h=cup;
+for(const [x,y,s,r,v] of [[66,60,24,14,6],[42,79,23,-10,6],[78,83,22,28,6]])
+  h+=`<div class="die" style="left:${(x-s/2)*u}px;top:${(y-s/2)*u}px;width:${s*u}px;height:${s*u}px;transform:rotate(${r}deg)">${die(v)}</div>`;
+a.innerHTML=h;if(q.get('art')!=='0')c.appendChild(a);
+if(title){const t=document.createElement('h1');t.textContent='Bozó de Mesa';t.style.top=(q.get('ty')||64)+'%';c.appendChild(t);}
+</script></body></html>
